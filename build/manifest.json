@@ -1,0 +1,30 @@
+{
+  "_client-dzjnOsT9.js": {
+    "file": "assets/client-dzjnOsT9.js",
+    "name": "client"
+  },
+  "resources/js/admin.tsx": {
+    "file": "assets/admin-DDIcRR33.js",
+    "name": "admin",
+    "src": "resources/js/admin.tsx",
+    "isEntry": true,
+    "imports": [
+      "_client-dzjnOsT9.js"
+    ],
+    "css": [
+      "assets/admin-DtEts5lZ.css"
+    ]
+  },
+  "resources/js/public.tsx": {
+    "file": "assets/public-CB_mwX1_.js",
+    "name": "public",
+    "src": "resources/js/public.tsx",
+    "isEntry": true,
+    "imports": [
+      "_client-dzjnOsT9.js"
+    ],
+    "css": [
+      "assets/public-BpnOoUx1.css"
+    ]
+  }
+}
