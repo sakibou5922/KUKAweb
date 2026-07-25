@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="data:,">
+    <link rel="canonical" href="https://sakibou5922.github.io/KUKAJapan/zh/prices">
+    <title>收购参考价格一览 | KUKA</title>
+    <style>
+    @page { size: A4 portrait; margin: 7mm; }
+    * { box-sizing: border-box; }
+    html { background: #f5f1e8; }
+    body {
+        margin: 0;
+        color: #13253b;
+        background: #f5f1e8;
+        font-family: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+    button, a { font: inherit; }
+    .document-shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 34px 0 64px;
+    }
+    .document-toolbar {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px max(20px, calc((100% - 1120px) / 2));
+        border-bottom: 1px solid #ddd3c2;
+        background: rgba(255, 253, 248, .97);
+    }
+    .document-toolbar__actions, .document-orientation-picker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .document-orientation-picker {
+        margin: 0;
+        padding: 3px;
+        border: 1px solid #c9bda9;
+        border-radius: 4px;
+        background: #f3eee4;
+    }
+    .document-toolbar a, .document-toolbar button {
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 20px;
+        color: #fff;
+        border: 1px solid #0b2945;
+        border-radius: 3px;
+        background: #0b2945;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .document-toolbar a { color: #0b2945; background: #fff; }
+    .document-orientation-picker button {
+        min-height: 40px;
+        padding: 7px 16px;
+        color: #0b2945;
+        border-color: transparent;
+        background: transparent;
+    }
+    .document-orientation-picker button[aria-pressed="true"] {
+        color: #fff;
+        border-color: #0b2945;
+        background: #0b2945;
+    }
+    .document-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 34px;
+        align-items: end;
+        padding-bottom: 24px;
+        border-bottom: 2px solid #bb8c32;
+    }
+    .document-brand { margin: 0 0 8px; color: #94701f; font-weight: 700; letter-spacing: .12em; }
+    h1, h2 { margin: 0; font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-weight: 500; }
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.25; }
+    h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.35; }
+    .document-lead { max-width: 680px; margin: 12px 0 0; color: #536070; }
+    .document-meta { min-width: 250px; margin: 0; font-size: .9rem; }
+    .document-meta div { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 6px 0; border-bottom: 1px solid #ddd3c2; }
+    .document-meta dt { color: #687382; }
+    .document-meta dd { margin: 0; text-align: right; font-weight: 700; }
+    .document-development-notice {
+        margin: 18px 0 0;
+        padding: 11px 16px;
+        color: #6f5017;
+        border: 1px solid #d8bd82;
+        background: #fff8e9;
+        font-weight: 700;
+    }
+    .document-summary { padding: 42px 0 16px; }
+    .document-summary h2 { margin-bottom: 22px; }
+    .summary-table { width: 100%; border-collapse: separate; border-spacing: 12px 0; table-layout: fixed; }
+    .summary-table td {
+        padding: 20px;
+        vertical-align: top;
+        border: 1px solid #ddd3c2;
+        border-top: 4px solid #bb8c32;
+        background: #fff;
+    }
+    .summary-symbol { display: inline-block; margin-right: 8px; color: #94701f; font-weight: 700; }
+    .summary-table strong { font-size: 1.25rem; }
+    .summary-table > tbody > tr > td > small { display: block; color: #687382; font-size: .72rem; letter-spacing: .08em; }
+    .summary-price { display: block; margin-top: 14px; font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; }
+    .summary-price small { font-family: inherit; font-size: .72rem; }
+    .summary-change { display: block; margin-top: 8px; color: #9c332d; font-size: .83rem; font-weight: 700; }
+    .metal-section {
+        margin-top: 42px;
+        padding: 28px;
+        border: 1px solid #ddd3c2;
+        background: #fff;
+    }
+    .metal-grid__row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+    .metal-heading { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 20px; }
+    .metal-heading > div { display: flex; align-items: center; gap: 12px; }
+    .metal-heading p { margin: 0; color: #687382; font-size: .85rem; }
+    .metal-symbol { color: #94701f; font-size: 1.05rem; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .grade-table th, .grade-table td {
+        padding: 13px 14px;
+        border: 1px solid #ddd3c2;
+        text-align: left;
+        vertical-align: middle;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+    .grade-table thead th { color: #fff; background: #0b2945; font-size: .85rem; }
+    .grade-table th:nth-child(1) { width: 22%; }
+    .grade-table th:nth-child(2) { width: 23%; text-align: right; }
+    .grade-table th:nth-child(3) { width: 18%; text-align: right; }
+    .grade-table th:nth-child(4) { width: 37%; }
+    .grade-table tbody td:nth-child(2), .grade-table tbody td:nth-child(3) { text-align: right; }
+    .grade-table tbody th small { display: block; color: #687382; font-size: .72rem; font-weight: 400; }
+    .grade-table tbody td small { color: #687382; font-size: .72rem; }
+    .grade-table tbody tr:nth-child(even) { background: #faf7f0; }
+    .document-notes {
+        margin-top: 42px;
+        padding: 28px;
+        color: #e9edf2;
+        background: #0b2945;
+    }
+    .document-notes h2 { color: #fff; font-size: 1.5rem; }
+    .document-notes ul { margin: 16px 0 0; padding-left: 1.4em; }
+    .document-notes li + li { margin-top: 7px; }
+    .document-disclaimer { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.25); font-weight: 700; }
+    .visually-hidden {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+    @media (max-width: 768px) {
+        .document-shell { width: min(100% - 28px, 1120px); padding-top: 24px; }
+        .document-toolbar { position: static; display: grid; grid-template-columns: 1fr; padding: 12px 14px; }
+        .document-toolbar__actions, .document-orientation-picker {
+            width: 100%;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .document-toolbar__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .document-toolbar a, .document-toolbar button {
+            width: 100%;
+            min-width: 0;
+            padding-inline: 10px;
+            line-height: 1.35;
+            white-space: normal;
+        }
+        .document-header { grid-template-columns: 1fr; gap: 18px; }
+        .document-meta { min-width: 0; }
+        .summary-table, .summary-table tbody, .summary-table tr, .summary-table td { display: block; width: 100%; }
+        .summary-table { border-spacing: 0; }
+        .summary-table td + td { margin-top: 12px; }
+        .metal-section { margin-top: 28px; padding: 18px 14px; }
+        .metal-grid__row { display: block; }
+        .metal-heading { display: block; }
+        .metal-heading p { margin-top: 8px; }
+        .grade-table, .grade-table tbody, .grade-table tr, .grade-table th, .grade-table td { display: block; width: 100% !important; }
+        .grade-table thead { display: none; }
+        .grade-table tbody tr { padding: 12px 14px; border: 1px solid #ddd3c2; background: #fff; }
+        .grade-table tbody tr + tr { margin-top: 10px; }
+        .grade-table tbody th, .grade-table tbody td {
+            display: grid;
+            grid-template-columns: minmax(100px, 42%) minmax(0, 1fr);
+            gap: 12px;
+            padding: 7px 0;
+            border: 0;
+            border-bottom: 1px solid #eee7db;
+            text-align: right !important;
+        }
+        .grade-table tbody tr > *:last-child { border-bottom: 0; }
+        .grade-table tbody th::before, .grade-table tbody td::before {
+            content: attr(data-label);
+            color: #687382;
+            font-size: .78rem;
+            font-weight: 700;
+            text-align: left;
+        }
+        .grade-table tbody th small { grid-column: 2; text-align: right; }
+        .document-notes { margin-top: 28px; padding: 22px 18px; }
+    }
+    @media (max-width: 480px) {
+        .document-toolbar__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .document-toolbar__actions button:last-child { grid-column: 1 / -1; }
+    }
+    @media print {
+        html, body { color: #111; background: #fff; font-size: 6.1pt; line-height: 1.18; }
+        .document-toolbar { display: none !important; }
+        .document-shell { width: 100%; margin: 0; padding: 0; }
+        .document-header { display: table; width: 100%; gap: 0; padding-bottom: 1.8mm; }
+        .document-header > div, .document-meta { display: table-cell; vertical-align: bottom; }
+        .document-meta { width: 54mm; min-width: 0; padding-left: 5mm; font-size: 5.9pt; }
+        .document-meta div { gap: 2mm; padding: .6mm 0; }
+        .document-brand { margin-bottom: .7mm; font-size: 6.2pt; }
+        h1 { font-size: 13pt; line-height: 1.12; }
+        h2 { font-size: 8.2pt; line-height: 1.15; }
+        .document-lead { margin-top: .7mm; font-size: 6pt; line-height: 1.15; }
+        .document-development-notice { margin-top: 1.4mm; padding: 1mm 1.8mm; font-size: 5.9pt; line-height: 1.15; }
+        .document-summary { padding: 2mm 0 1.5mm; }
+        .document-summary h2 { margin-bottom: 1mm; }
+        .summary-table { display: table; width: 100%; border-spacing: 1.2mm 0; table-layout: fixed; }
+        .summary-table tbody { display: table-row-group; }
+        .summary-table tr { display: table-row; }
+        .summary-table td { width: 25%; display: table-cell; margin: 0 !important; padding: 1.5mm 1.6mm; border-top-width: 2px; }
+        .summary-table strong { font-size: 7.3pt; }
+        .summary-table > tbody > tr > td > small { font-size: 5.1pt; line-height: 1.05; }
+        .summary-price { margin-top: .7mm; font-size: 9.8pt; line-height: 1.05; }
+        .summary-price small { font-size: 5.1pt; }
+        .summary-change { margin-top: .55mm; font-size: 5.5pt; line-height: 1.05; }
+        .metal-grid { display: table; width: 100%; border-collapse: separate; border-spacing: 0 1.2mm; }
+        .metal-grid__row { display: table-row; }
+        .metal-section { width: 50%; display: table-cell; margin: 0; padding: 1.1mm 1.3mm; border: 1px solid #ddd3c2; vertical-align: top; page-break-inside: avoid; }
+        .metal-grid__row .metal-section:first-child { border-right-width: .75mm; }
+        .metal-grid__row .metal-section:last-child { border-left-width: .75mm; }
+        .metal-heading { display: flex; margin-bottom: .8mm; }
+        .metal-heading > div { gap: .9mm; }
+        .metal-heading h2 { font-size: 7.2pt; line-height: 1.1; }
+        .metal-heading p { margin: 0; font-size: 5.2pt; line-height: 1.05; }
+        .metal-symbol { font-size: 6.3pt; }
+        .grade-table { display: table; width: 100% !important; table-layout: fixed; page-break-inside: avoid; }
+        .grade-table thead { display: table-header-group; }
+        .grade-table tbody { display: table-row-group; }
+        .grade-table tr, .grade-table tbody tr {
+            display: table-row;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+        .grade-table th, .grade-table td,
+        .grade-table tbody th, .grade-table tbody td {
+            display: table-cell;
+            padding: .52mm .8mm;
+            border: 1px solid #ddd3c2;
+            line-height: 1.1;
+            text-align: left !important;
+        }
+        .grade-table th:nth-child(1) { width: 22% !important; }
+        .grade-table th:nth-child(2) { width: 23% !important; text-align: right !important; }
+        .grade-table th:nth-child(3) { width: 18% !important; text-align: right !important; }
+        .grade-table th:nth-child(4) { width: 37% !important; }
+        .grade-table tbody td:nth-child(2), .grade-table tbody td:nth-child(3) { text-align: right !important; }
+        .grade-table tbody th::before, .grade-table tbody td::before { display: none !important; content: none !important; }
+        .grade-table thead th { font-size: 5.3pt; line-height: 1.1; }
+        .grade-table tbody th small, .grade-table tbody td small {
+            display: block;
+            grid-column: auto;
+            font-size: 4.8pt;
+            line-height: 1.05;
+            text-align: inherit !important;
+        }
+        .document-notes { margin-top: 1.2mm; padding: 1.2mm 1.6mm; page-break-inside: avoid; }
+        .document-notes h2 { font-size: 7.1pt; line-height: 1.1; }
+        .document-notes ul { margin: .7mm 0 0; padding-left: 1.15em; }
+        .document-notes li { line-height: 1.14; }
+        .document-notes li + li { margin-top: .28mm; }
+        .document-disclaimer { margin-top: .7mm; padding-top: .7mm; line-height: 1.14; }
+    }
+        @media print {
+        html, body { font-size: 6.6pt; line-height: 1.22; }
+        .document-shell { padding-top: 3mm; }
+        .document-header { padding-bottom: 2.2mm; }
+        .document-meta { font-size: 6.2pt; }
+        .document-meta div { padding: .75mm 0; }
+        .document-brand { font-size: 6.5pt; }
+        h1 { font-size: 14pt; }
+        h2 { font-size: 8.8pt; }
+        .document-lead { font-size: 6.4pt; }
+        .document-development-notice { margin-top: 1.8mm; padding: 1.3mm 2mm; font-size: 6.2pt; }
+        .document-summary { padding: 2.5mm 0 2mm; }
+        .document-summary h2 { margin-bottom: 1.4mm; }
+        .summary-table td { padding: 2.1mm 2mm; }
+        .summary-table strong { font-size: 7.8pt; }
+        .summary-table > tbody > tr > td > small { font-size: 5.4pt; }
+        .summary-price { margin-top: .9mm; font-size: 10.5pt; }
+        .summary-change { margin-top: .7mm; font-size: 5.9pt; }
+        .metal-grid { border-spacing: 0 1.8mm; }
+        .metal-section { padding: 1.5mm 1.6mm; }
+        .metal-heading { margin-bottom: 1.1mm; }
+        .metal-heading h2 { font-size: 7.8pt; }
+        .metal-heading p { font-size: 5.5pt; }
+        .metal-symbol { font-size: 6.8pt; }
+        .grade-table th, .grade-table td,
+        .grade-table tbody th, .grade-table tbody td {
+            padding: .85mm 1mm;
+            line-height: 1.14;
+        }
+        .grade-table thead th { font-size: 5.7pt; }
+        .grade-table tbody th small, .grade-table tbody td small { font-size: 5.1pt; }
+        .document-notes { margin-top: 1.8mm; padding: 1.8mm 2mm; }
+        .document-notes h2 { font-size: 7.6pt; }
+        .document-notes ul { margin-top: 1mm; }
+        .document-notes li { line-height: 1.2; }
+        .document-notes li + li { margin-top: .4mm; }
+        .document-disclaimer { margin-top: 1mm; padding-top: 1mm; line-height: 1.2; }
+    }
+            @media print {
+        body.document-orientation-portrait {
+            font-size: 5.35pt;
+            line-height: 1.1;
+        }
+        body.document-orientation-portrait .document-shell { padding-top: 2.5mm; }
+        body.document-orientation-portrait .document-header { padding-bottom: 1.5mm; }
+        body.document-orientation-portrait .document-meta {
+            width: 42mm;
+            padding-left: 3mm;
+            font-size: 5.2pt;
+        }
+        body.document-orientation-portrait .document-meta div {
+            gap: 1mm;
+            padding: .45mm 0;
+        }
+        body.document-orientation-portrait .document-brand {
+            margin-bottom: .5mm;
+            font-size: 5.6pt;
+        }
+        body.document-orientation-portrait h1 { font-size: 11.5pt; }
+        body.document-orientation-portrait h2 { font-size: 7.2pt; }
+        body.document-orientation-portrait .document-lead {
+            max-width: 128mm;
+            margin-top: .5mm;
+            font-size: 5.35pt;
+        }
+        body.document-orientation-portrait .document-development-notice {
+            margin-top: 1mm;
+            padding: .8mm 1.4mm;
+            font-size: 5.2pt;
+        }
+        body.document-orientation-portrait .document-summary { padding: 1.5mm 0 1mm; }
+        body.document-orientation-portrait .document-summary h2 { margin-bottom: .7mm; }
+        body.document-orientation-portrait .summary-table { border-spacing: 1mm .8mm; }
+        body.document-orientation-portrait .summary-table td {
+            width: 50%;
+            padding: 1.1mm 1.4mm;
+        }
+        body.document-orientation-portrait .summary-table strong { font-size: 6.8pt; }
+        body.document-orientation-portrait .summary-table > tbody > tr > td > small { font-size: 4.8pt; }
+        body.document-orientation-portrait .summary-price {
+            display: inline-block;
+            margin: .5mm 0 0 1.5mm;
+            font-size: 8.7pt;
+        }
+        body.document-orientation-portrait .summary-change {
+            display: inline-block;
+            margin: .5mm 0 0 1.5mm;
+            font-size: 4.9pt;
+        }
+        body.document-orientation-portrait .metal-grid { border-spacing: 0 1mm; }
+        body.document-orientation-portrait .metal-section { padding: 1mm; }
+        body.document-orientation-portrait .metal-heading { margin-bottom: .6mm; }
+        body.document-orientation-portrait .metal-heading h2 { font-size: 6.3pt; }
+        body.document-orientation-portrait .metal-heading p { font-size: 4.55pt; }
+        body.document-orientation-portrait .metal-symbol { font-size: 5.6pt; }
+        body.document-orientation-portrait .grade-table th,
+        body.document-orientation-portrait .grade-table td,
+        body.document-orientation-portrait .grade-table tbody th,
+        body.document-orientation-portrait .grade-table tbody td {
+            padding: .42mm .55mm;
+            line-height: 1.07;
+        }
+        body.document-orientation-portrait .grade-table thead th { font-size: 4.6pt; }
+        body.document-orientation-portrait .grade-table tbody th small,
+        body.document-orientation-portrait .grade-table tbody td small { font-size: 4.2pt; }
+        body.document-orientation-portrait .grade-table th:nth-child(1) { width: 23% !important; }
+        body.document-orientation-portrait .grade-table th:nth-child(2) { width: 24% !important; }
+        body.document-orientation-portrait .grade-table th:nth-child(3) { width: 19% !important; }
+        body.document-orientation-portrait .grade-table th:nth-child(4) { width: 34% !important; }
+        body.document-orientation-portrait .document-notes {
+            margin-top: 1mm;
+            padding: 1mm 1.4mm;
+        }
+        body.document-orientation-portrait .document-notes h2 { font-size: 6.4pt; }
+        body.document-orientation-portrait .document-notes ul {
+            margin-top: .5mm;
+            columns: 2;
+            column-gap: 5mm;
+        }
+        body.document-orientation-portrait .document-notes li {
+            break-inside: avoid;
+            line-height: 1.1;
+        }
+        body.document-orientation-portrait .document-notes li + li { margin-top: .2mm; }
+        body.document-orientation-portrait .document-disclaimer {
+            margin-top: .5mm;
+            padding-top: .5mm;
+            line-height: 1.1;
+        }
+    }
+        @media print {
+        body.document-orientation-landscape {
+            font-size: 6.8pt;
+            line-height: 1.24;
+        }
+        body.document-orientation-landscape .document-shell { padding-top: 3.5mm; }
+        body.document-orientation-landscape .document-header { padding-bottom: 2.5mm; }
+        body.document-orientation-landscape .document-development-notice {
+            margin-top: 2mm;
+            padding-block: 1.45mm;
+        }
+        body.document-orientation-landscape .document-summary { padding: 2.8mm 0 2.2mm; }
+        body.document-orientation-landscape .summary-table td { padding-block: 2.3mm; }
+        body.document-orientation-landscape .metal-grid { border-spacing: 0 2mm; }
+        body.document-orientation-landscape .metal-section { padding-block: 1.65mm; }
+        body.document-orientation-landscape .grade-table th,
+        body.document-orientation-landscape .grade-table td,
+        body.document-orientation-landscape .grade-table tbody th,
+        body.document-orientation-landscape .grade-table tbody td {
+            padding-block: .95mm;
+            line-height: 1.16;
+        }
+        body.document-orientation-landscape .document-notes {
+            margin-top: 2mm;
+            padding-block: 2mm;
+        }
+
+        body.document-orientation-portrait {
+            font-size: 7.2pt;
+            line-height: 1.26;
+        }
+        body.document-orientation-portrait .document-shell { padding-top: 7mm; }
+        body.document-orientation-portrait .document-header { padding-bottom: 4mm; }
+        body.document-orientation-portrait .document-meta {
+            width: 45mm;
+            padding-left: 4mm;
+            font-size: 6.8pt;
+        }
+        body.document-orientation-portrait .document-meta div {
+            gap: 1.5mm;
+            padding-block: 1mm;
+        }
+        body.document-orientation-portrait .document-brand {
+            margin-bottom: 1mm;
+            font-size: 7pt;
+        }
+        body.document-orientation-portrait h1 { font-size: 16pt; }
+        body.document-orientation-portrait h2 { font-size: 9pt; }
+        body.document-orientation-portrait .document-lead {
+            margin-top: 1mm;
+            font-size: 6.8pt;
+            line-height: 1.28;
+        }
+        body.document-orientation-portrait .document-development-notice {
+            margin-top: 3mm;
+            padding: 2.2mm 2.4mm;
+            font-size: 6.6pt;
+            line-height: 1.25;
+        }
+        body.document-orientation-portrait .document-summary { padding: 5mm 0 4mm; }
+        body.document-orientation-portrait .document-summary h2 { margin-bottom: 2mm; }
+        body.document-orientation-portrait .summary-table { border-spacing: 1.8mm 2mm; }
+        body.document-orientation-portrait .summary-table td { padding: 4mm 3mm; }
+        body.document-orientation-portrait .summary-table strong { font-size: 8.5pt; }
+        body.document-orientation-portrait .summary-table > tbody > tr > td > small { font-size: 5.8pt; }
+        body.document-orientation-portrait .summary-price {
+            margin: 1.2mm 0 0 2mm;
+            font-size: 12pt;
+        }
+        body.document-orientation-portrait .summary-price small { font-size: 6pt; }
+        body.document-orientation-portrait .summary-change {
+            margin: 1.2mm 0 0 2mm;
+            font-size: 6.2pt;
+        }
+        body.document-orientation-portrait .metal-grid { border-spacing: 0 3mm; }
+        body.document-orientation-portrait .metal-section { padding: 2.5mm 2mm; }
+        body.document-orientation-portrait .metal-heading { margin-bottom: 1.8mm; }
+        body.document-orientation-portrait .metal-heading h2 { font-size: 8pt; }
+        body.document-orientation-portrait .metal-heading p { font-size: 5.8pt; }
+        body.document-orientation-portrait .metal-symbol { font-size: 7pt; }
+        body.document-orientation-portrait .grade-table th,
+        body.document-orientation-portrait .grade-table td,
+        body.document-orientation-portrait .grade-table tbody th,
+        body.document-orientation-portrait .grade-table tbody td {
+            padding: 2.15mm 1mm;
+            line-height: 1.2;
+        }
+        body.document-orientation-portrait .grade-table thead th { font-size: 6pt; }
+        body.document-orientation-portrait .grade-table tbody th small,
+        body.document-orientation-portrait .grade-table tbody td small { font-size: 5.4pt; }
+        body.document-orientation-portrait .document-notes {
+            margin-top: 3mm;
+            padding: 4mm 3mm;
+        }
+        body.document-orientation-portrait .document-notes h2 { font-size: 8.2pt; }
+        body.document-orientation-portrait .document-notes ul {
+            margin-top: 1.5mm;
+            column-gap: 7mm;
+        }
+        body.document-orientation-portrait .document-notes li {
+            font-size: 6.2pt;
+            line-height: 1.32;
+        }
+        body.document-orientation-portrait .document-notes li + li { margin-top: .7mm; }
+        body.document-orientation-portrait .document-disclaimer {
+            margin-top: 1.5mm;
+            padding-top: 1.5mm;
+            font-size: 6.2pt;
+            line-height: 1.28;
+        }
+        html:lang(en) body.document-orientation-portrait .summary-table td {
+            padding-block: 3.7mm;
+        }
+        html:lang(en) body.document-orientation-portrait .grade-table th,
+        html:lang(en) body.document-orientation-portrait .grade-table td,
+        html:lang(en) body.document-orientation-portrait .grade-table tbody th,
+        html:lang(en) body.document-orientation-portrait .grade-table tbody td {
+            padding-block: 1.95mm;
+        }
+        html:lang(en) body.document-orientation-portrait .document-notes {
+            padding-block: 3.4mm;
+        }
+    }
+        </style>
+</head>
+<body class="document-print document-orientation-portrait">
+    <nav class="document-toolbar" aria-label="打印操作">
+        <form class="document-orientation-picker" method="get" role="group" aria-label="页面方向">
+            <button
+                type="submit"
+                name="orientation"
+                value="portrait"
+                aria-pressed="true"
+            >纵向</button>
+            <button
+                type="submit"
+                name="orientation"
+                value="landscape"
+                aria-pressed="false"
+            >横向</button>
+        </form>
+        <div class="document-toolbar__actions">
+            <a href="https://sakibou5922.github.io/KUKAJapan/zh/prices">返回行情信息</a>
+            <a href="https://sakibou5922.github.io/KUKAJapan/zh/prices/kuka-prices-zh-portrait.pdf" download>下载 PDF</a>
+            <button type="button" onclick="window.print()">打印</button>
+        </div>
+    </nav>
+    <main class="document-shell">
+        <header class="document-header">
+    <div>
+        <p class="document-brand">KUKA</p>
+        <h1>收购参考价格一览</h1>
+        <p class="document-lead">刊载金、银、铂金和钯金的代表价格及全部纯度。</p>
+    </div>
+    <dl class="document-meta">
+        <div><dt>更新时间</dt><dd>2026-07-22 10:00</dd></div>
+        <div><dt>价格类型</dt><dd>开发用参考价格</dd></div>
+    </dl>
+</header>
+
+    <p class="document-development-notice" role="note">本资料使用开发用fixture临时数据，并非正式价格或评估结果。</p>
+
+<section class="document-summary" aria-labelledby="document-summary-title">
+    <h2 id="document-summary-title">代表价格</h2>
+    <table class="summary-table">
+        <tbody>
+                    <tr>
+                                    <td style="border-top-color: #d18b12">
+                        <span class="summary-symbol">Au</span>
+                        <strong>金</strong>
+                        <small>GOLD</small>
+                        <span class="summary-price">12,345 <small>日元/g</small></span>
+                        <span class="summary-change">较前日 +123</span>
+                    </td>
+                                    <td style="border-top-color: #8b95a3">
+                        <span class="summary-symbol">Ag</span>
+                        <strong>银</strong>
+                        <small>SILVER</small>
+                        <span class="summary-price">123 <small>日元/g</small></span>
+                        <span class="summary-change">较前日 +3</span>
+                    </td>
+                            </tr>
+                    <tr>
+                                    <td style="border-top-color: #6e7786">
+                        <span class="summary-symbol">Pt</span>
+                        <strong>铂</strong>
+                        <small>PLATINUM</small>
+                        <span class="summary-price">4,321 <small>日元/g</small></span>
+                        <span class="summary-change">较前日 -12</span>
+                    </td>
+                                    <td style="border-top-color: #647c86">
+                        <span class="summary-symbol">Pd</span>
+                        <strong>钯</strong>
+                        <small>PALLADIUM</small>
+                        <span class="summary-price">3,210 <small>日元/g</small></span>
+                        <span class="summary-change">较前日 +8</span>
+                    </td>
+                            </tr>
+                </tbody>
+    </table>
+</section>
+
+<div class="metal-grid">
+    <div class="metal-grid__row">
+        <section class="metal-section" aria-labelledby="document-metal-gold">
+        <header class="metal-heading">
+            <div>
+                <span class="metal-symbol" aria-hidden="true">Au</span>
+                <h2 id="document-metal-gold">金按纯度参考价格</h2>
+            </div>
+            <p>单位：日元/g</p>
+        </header>
+
+        <table class="grade-table">
+            <caption class="visually-hidden">金各成色开发用参考价格</caption>
+            <thead>
+                <tr>
+                    <th scope="col">成色</th>
+                    <th scope="col">参考价格</th>
+                    <th scope="col">较前日</th>
+                    <th scope="col">备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K24
+                                                            <small>纯金</small>
+                                                    </th>
+                        <td data-label="参考价格">12,345 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">开发用代表成色</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K22
+                                                    </th>
+                        <td data-label="参考价格">11,110 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K21.6
+                                                    </th>
+                        <td data-label="参考价格">—</td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K20
+                                                    </th>
+                        <td data-label="参考价格">—</td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K18
+                                                    </th>
+                        <td data-label="参考价格">9,258 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K14
+                                                    </th>
+                        <td data-label="参考价格">7,160 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K10
+                                                    </th>
+                        <td data-label="参考价格">—</td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            K9
+                                                    </th>
+                        <td data-label="参考价格">—</td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </section>
+        <section class="metal-section" aria-labelledby="document-metal-silver">
+        <header class="metal-heading">
+            <div>
+                <span class="metal-symbol" aria-hidden="true">Ag</span>
+                <h2 id="document-metal-silver">银按纯度参考价格</h2>
+            </div>
+            <p>单位：日元/g</p>
+        </header>
+
+        <table class="grade-table">
+            <caption class="visually-hidden">银各成色开发用参考价格</caption>
+            <thead>
+                <tr>
+                    <th scope="col">成色</th>
+                    <th scope="col">参考价格</th>
+                    <th scope="col">较前日</th>
+                    <th scope="col">备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            SV1000
+                                                            <small>纯银</small>
+                                                    </th>
+                        <td data-label="参考价格">123 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">开发用代表成色</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            SV950
+                                                    </th>
+                        <td data-label="参考价格">115 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            SV925
+                                                    </th>
+                        <td data-label="参考价格">110 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            SV900
+                                                    </th>
+                        <td data-label="参考价格">—</td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            SV800
+                                                    </th>
+                        <td data-label="参考价格">92 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </section>
+        </div>
+    <div class="metal-grid__row">
+        <section class="metal-section" aria-labelledby="document-metal-platinum">
+        <header class="metal-heading">
+            <div>
+                <span class="metal-symbol" aria-hidden="true">Pt</span>
+                <h2 id="document-metal-platinum">铂按纯度参考价格</h2>
+            </div>
+            <p>单位：日元/g</p>
+        </header>
+
+        <table class="grade-table">
+            <caption class="visually-hidden">铂各成色开发用参考价格</caption>
+            <thead>
+                <tr>
+                    <th scope="col">成色</th>
+                    <th scope="col">参考价格</th>
+                    <th scope="col">较前日</th>
+                    <th scope="col">备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pt1000
+                                                            <small>纯铂</small>
+                                                    </th>
+                        <td data-label="参考价格">4,321 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">开发用代表成色</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pt950
+                                                    </th>
+                        <td data-label="参考价格">4,050 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pt900
+                                                    </th>
+                        <td data-label="参考价格">3,810 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pt850
+                                                    </th>
+                        <td data-label="参考价格">3,560 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </section>
+        <section class="metal-section" aria-labelledby="document-metal-palladium">
+        <header class="metal-heading">
+            <div>
+                <span class="metal-symbol" aria-hidden="true">Pd</span>
+                <h2 id="document-metal-palladium">钯按纯度参考价格</h2>
+            </div>
+            <p>单位：日元/g</p>
+        </header>
+
+        <table class="grade-table">
+            <caption class="visually-hidden">钯各成色开发用参考价格</caption>
+            <thead>
+                <tr>
+                    <th scope="col">成色</th>
+                    <th scope="col">参考价格</th>
+                    <th scope="col">较前日</th>
+                    <th scope="col">备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pd1000
+                                                            <small>纯钯</small>
+                                                    </th>
+                        <td data-label="参考价格">3,210 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">开发用代表成色</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pd950
+                                                    </th>
+                        <td data-label="参考价格">3,010 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pd900
+                                                    </th>
+                        <td data-label="参考价格">2,805 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                                                        <tr>
+                        <th scope="row" data-label="成色">
+                            Pd500
+                                                    </th>
+                        <td data-label="参考价格">1,510 <small>日元/g</small></td>
+                        <td data-label="较前日">—</td>
+                        <td data-label="备注">—</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </section>
+        </div>
+</div>
+
+<section class="document-notes" aria-labelledby="document-notes-title">
+    <h2 id="document-notes-title">请确认</h2>
+    <ul>
+                    <li>显示价格为参考值，实际收购价可能因行情、成色、重量、状态及交易条件而变化。</li>
+                    <li>正式鉴定金额将在确认实物后提供。</li>
+                    <li>身份确认、付款及高额交易文案尚待法律和翻译审核。</li>
+                    <li>外部行情、价格历史及正式价格计算将在后续连接。</li>
+            </ul>
+    <p class="document-disclaimer">显示价格仅为UI确认数据，并非实际收购价或计算结果。</p>
+</section>
+    </main>
+</body>
+</html>
